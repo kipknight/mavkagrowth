@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2B Sales & Marketing Self-Assessment</title>
+<style>
+  :root {
+    --c-bg: #f7f6f2;
+    --c-card: #ffffff;
+    --c-text: #1a1a1a;
+    --c-muted: #6b6b6b;
+    --c-border: #e5e3dc;
+    --c-driver1: #f5b800;
+    --c-driver2: #5b8def;
+    --c-driver3: #e89bd9;
+    --c-driver1-soft: #fef5d6;
+    --c-driver2-soft: #e3edff;
+    --c-driver3-soft: #fce6f5;
+    --c-accent: #1a1a1a;
+    --c-good: #2d8659;
+    --c-warn: #c25a1f;
+    --c-disagree: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--c-bg);
+    color: var(--c-text);
+    margin: 0;
+    padding: 32px 16px;
+    line-height: 1.5;
+  }
+  .container { max-width: 920px; margin: 0 auto; }
+  .header {
+    background: var(--c-accent);
+    color: #fff;
+    padding: 28px 32px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .header-text h1 { margin: 0 0 6px 0; font-size: 24px; letter-spacing: -0.01em; }
+  .header-text p { margin: 0; opacity: 0.85; font-size: 14px; }
+  .nav-tabs {
+    display: flex; gap: 4px; background: rgba(255,255,255,0.1); padding: 4px; border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .nav-tabs button {
+    background: transparent; color: rgba(255,255,255,0.7); border: none;
+    padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500;
+    font-family: inherit;
+  }
+  .nav-tabs button.active { background: rgba(255,255,255,0.95); color: var(--c-text); }
+  .nav-tabs button:hover:not(.active) { color: #fff; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 6px 0; font-size: 20px; }
+  .card .sub { color: var(--c-muted); font-size: 14px; margin-bottom: 16px; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .form-field label { display: block; font-size: 12px; font-weight: 600; color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .form-field input, .form-field select {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--c-border); border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff;
+  }
+
+  .driver {
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .driver-header { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .driver-badge {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+  }
+  .driver-1 .driver-badge { background: var(--c-driver1); color: #1a1a1a; }
+  .driver-2 .driver-badge { background: var(--c-driver2); color: #fff; }
+  .driver-3 .driver-badge { background: var(--c-driver3); color: #1a1a1a; }
+  .driver h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .driver-subtitle { color: var(--c-muted); font-size: 13px; margin-bottom: 16px; }
+
+  .pillar-label {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin: 18px 0 8px 0;
+  }
+  .driver-1 .pillar-label { background: var(--c-driver1-soft); color: #8a6500; }
+  .driver-2 .pillar-label { background: var(--c-driver2-soft); color: #2c4d99; }
+  .driver-3 .pillar-label { background: var(--c-driver3-soft); color: #8a3270; }
+
+  .question { border-top: 1px solid var(--c-border); padding: 18px 0 6px 0; }
+  .question:first-of-type { border-top: none; padding-top: 8px; }
+  .q-text { font-size: 15px; font-weight: 600; margin: 0 0 12px 0; }
+  .q-num { color: var(--c-muted); font-weight: 500; margin-right: 6px; }
+
+  .anchors { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 10px; font-size: 12px; color: var(--c-muted); }
+  .anchor { background: var(--c-bg); padding: 8px 10px; border-radius: 6px; }
+  .anchor-tag { font-weight: 700; color: var(--c-text); display: block; margin-bottom: 2px; font-size: 11px; letter-spacing: 0.04em; }
+
+  .scale { display: flex; gap: 6px; margin-bottom: 8px; }
+  .scale label {
+    flex: 1; border: 1.5px solid var(--c-border); border-radius: 8px; padding: 10px 0;
+    text-align: center; cursor: pointer; font-weight: 600; transition: all 0.15s; background: #fff; user-select: none;
+  }
+  .scale label:hover { border-color: var(--c-accent); }
+  .scale input { display: none; }
+  .scale label.selected { background: var(--c-accent); color: #fff; border-color: var(--c-accent); }
+
+  .evidence { margin-top: 6px; }
+  .evidence summary {
+    cursor: pointer; font-size: 12px; color: var(--c-muted); padding: 4px 0; user-select: none;
+  }
+  .evidence summary:hover { color: var(--c-text); }
+  .evidence textarea {
+    width: 100%; min-height: 56px; padding: 8px 10px; border: 1px solid var(--c-border); border-radius: 8px;
+    font-family: inherit; font-size: 13px; resize: vertical; margin-top: 6px;
+  }
+  .evidence-hint { font-size: 12px; color: var(--c-muted); margin-top: 4px; font-style: italic; }
+
+  .actions { display: flex; gap: 12px; justify-content: center; margin: 24px 0; flex-wrap: wrap; }
+  button.btn {
+    font-family: inherit; font-size: 14px; font-weight: 600; padding: 11px 22px;
+    border-radius: 8px; cursor: pointer; border: none; transition: all 0.15s;
+  }
+  .btn-primary { background: var(--c-accent); color: #fff; }
+  .btn-primary:hover { background: #333; }
+  .btn-secondary { background: #fff; color: var(--c-text); border: 1.5px solid var(--c-border); }
+  .btn-secondary:hover { border-color: var(--c-accent); }
+  .btn-danger { background: #fff; color: var(--c-disagree); border: 1.5px solid var(--c-border); }
+  .btn-danger:hover { border-color: var(--c-disagree); background: #fef2f2; }
+
+  .progress-bar {
+    position: sticky; top: 0; background: var(--c-bg); padding: 8px 0; margin-bottom: 12px; z-index: 10;
+  }
+  .progress-track { height: 6px; background: var(--c-border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--c-accent); width: 0%; transition: width 0.3s; }
+  .progress-text { font-size: 12px; color: var(--c-muted); margin-top: 4px; text-align: right; }
+
+  /* Respondent list */
+  .respondent-list { display: flex; flex-direction: column; gap: 8px; }
+  .respondent-item {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    background: var(--c-bg); border-radius: 8px; border: 1px solid var(--c-border);
+  }
+  .respondent-name { font-weight: 600; flex: 1; }
+  .respondent-meta { font-size: 12px; color: var(--c-muted); margin-right: 12px; }
+  .respondent-actions { display: flex; gap: 6px; }
+  .respondent-actions button {
+    font-size: 12px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--c-border);
+    background: #fff; cursor: pointer; font-family: inherit;
+  }
+  .respondent-actions button:hover { border-color: var(--c-accent); }
+
+  /* Report */
+  .score-hero { text-align: center; padding: 16px 0; }
+  .score-big { font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .score-out { font-size: 22px; color: var(--c-muted); }
+  .score-label { color: var(--c-muted); font-size: 13px; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .driver-scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .driver-score-card { padding: 14px; border-radius: 8px; text-align: center; }
+  .driver-score-card.d1 { background: var(--c-driver1-soft); }
+  .driver-score-card.d2 { background: var(--c-driver2-soft); }
+  .driver-score-card.d3 { background: var(--c-driver3-soft); }
+  .driver-score-num { font-size: 26px; font-weight: 700; }
+  .driver-score-name { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 4px; }
+
+  .pillar-bar { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+  .pillar-bar-name { width: 220px; font-size: 13px; }
+  .pillar-bar-track { flex: 1; height: 12px; background: var(--c-border); border-radius: 6px; overflow: hidden; }
+  .pillar-bar-fill { height: 100%; border-radius: 6px; }
+  .pillar-bar-score { width: 60px; text-align: right; font-weight: 600; font-size: 13px; }
+
+  .strength-need-list { list-style: none; padding: 0; margin: 0; }
+  .strength-need-list li {
+    padding: 12px 14px; border-radius: 8px; margin-bottom: 8px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .sn-strength { background: #e8f5ee; }
+  .sn-need { background: #fdeee0; }
+  .sn-score {
+    flex-shrink: 0; font-weight: 700; font-size: 18px; width: 32px; height: 32px;
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+  }
+  .sn-strength .sn-score { background: var(--c-good); color: #fff; }
+  .sn-need .sn-score { background: var(--c-warn); color: #fff; }
+
+  .response-block { padding: 12px 0; border-bottom: 1px solid var(--c-border); }
+  .response-block:last-child { border-bottom: none; }
+  .response-q { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .response-meta { font-size: 12px; color: var(--c-muted); margin-bottom: 6px; }
+  .response-evidence { font-size: 13px; background: var(--c-bg); padding: 8px 12px; border-radius: 6px; margin-top: 6px; font-style: italic; }
+  .score-pill {
+    display: inline-block; padding: 2px 10px; border-radius: 12px;
+    font-weight: 700; font-size: 12px; background: var(--c-accent); color: #fff;
+  }
+
+  /* Comparison */
+  .comparison-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+  }
+  .comparison-table th, .comparison-table td {
+    padding: 8px 10px; text-align: center; border-bottom: 1px solid var(--c-border);
+  }
+  .comparison-table th { background: var(--c-bg); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--c-muted); }
+  .comparison-table td.q-cell { text-align: left; }
+  .comparison-table .q-cell-text { font-weight: 500; }
+  .comparison-table .q-cell-meta { font-size: 11px; color: var(--c-muted); margin-top: 2px; }
+  .comparison-table .score-cell { font-weight: 700; }
+  .variance-badge {
+    display: inline-block; padding: 2px 8px; border-radius: 10px;
+    font-size: 11px; font-weight: 700;
+  }
+  .variance-low { background: #e8f5ee; color: var(--c-good); }
+  .variance-med { background: #fef3c7; color: #92400e; }
+  .variance-high { background: #fee2e2; color: var(--c-disagree); }
+
+  .respondent-overview-grid {
+    display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .respondent-overview-card {
+    background: var(--c-bg); padding: 14px; border-radius: 8px; border: 1px solid var(--c-border);
+  }
+  .respondent-overview-card h4 { margin: 0 0 4px 0; font-size: 14px; }
+  .respondent-overview-card .small { color: var(--c-muted); font-size: 11px; margin-bottom: 10px; }
+  .respondent-overview-card .big-num { font-size: 28px; font-weight: 700; }
+  .respondent-overview-card .driver-mini { display: flex; justify-content: space-between; font-size: 12px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--c-border); }
+
+  .glossary {
+    background: var(--c-bg); border: 1px solid var(--c-border); border-radius: 8px;
+    padding: 14px 18px; margin-bottom: 20px; font-size: 13px;
+  }
+  .glossary summary { cursor: pointer; font-weight: 600; color: var(--c-text); }
+  .glossary dl { margin: 12px 0 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+  .glossary dt { font-weight: 600; }
+  .glossary dd { margin: 0; color: var(--c-muted); }
+
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--c-muted); }
+  .empty-state h3 { color: var(--c-text); margin-bottom: 8px; }
+
+  .helper-banner {
+    background: var(--c-driver2-soft); border: 1px solid var(--c-driver2);
+    color: #1d3a8a; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 13px;
+  }
+
+  @media (max-width: 700px) {
+    .header { flex-direction: column; }
+    .nav-tabs { width: 100%; overflow-x: auto; }
+    .form-grid, .form-grid.three { grid-template-columns: 1fr; }
+    .driver-scores { grid-template-columns: 1fr; }
+    .pillar-bar-name { width: 130px; font-size: 12px; }
+    .anchors { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .nav-tabs, .actions, .progress-bar, #screen-company:not(.active), #screen-respondents:not(.active), #screen-assessment:not(.active) { display: none !important; }
+    .screen { display: block !important; }
+    #screen-report:not(.active), #screen-comparison:not(.active) { display: none !important; }
+    .screen.active { display: block !important; }
+    .card { border: 1px solid #ccc; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-text">
+      <h1>B2B Sales & Marketing Self-Assessment</h1>
+      <p>18 questions across three drivers of marketing strategy. Multiple team members can complete it independently to surface where you agree and disagree.</p>
+    </div>
+    <div class="nav-tabs">
+      <button id="tab-company" class="active" onclick="showScreen('company')">Setup</button>
+      <button id="tab-respondents" onclick="showScreen('respondents')">Respondents</button>
+      <button id="tab-assessment" onclick="showScreen('assessment')" style="display:none;">Assessment</button>
+      <button id="tab-report" onclick="showScreen('report')" style="display:none;">My Report</button>
+      <button id="tab-comparison" onclick="showScreen('comparison')">Compare</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: COMPANY SETUP                                         -->
+  <!-- ============================================================ -->
+  <div id="screen-company" class="screen active">
+    <div class="card">
+      <h2>Company Information</h2>
+      <p class="sub">This information frames how scores are interpreted. A 3.5 means something different at seed stage versus Series C.</p>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="f-company">Company name</label>
+          <input id="f-company" type="text" placeholder="e.g., Acme Inc.">
+        </div>
+        <div class="form-field">
+          <label for="f-industry">Industry / category</label>
+          <input id="f-industry" type="text" placeholder="e.g., DevTools, FinTech, HR Tech">
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-top: 16px;">
+        <div class="form-field">
+          <label for="f-stage">Funding stage</label>
+          <select id="f-stage">
+            <option value="">Select stage…</option>
+            <option>Pre-seed</option>
+            <option>Seed</option>
+            <option>Series A</option>
+            <option>Series B</option>
+            <option>Series C</option>
+            <option>Series D or later</option>
+            <option>Bootstrapped</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="f-arr">Annual Recurring Revenue (ARR)</label>
+          <select id="f-arr">
+            <option value="">Select range…</option>
+            <option>Less than $100K</option>
+            <option>$100K – $1M</option>
+            <option>$1M – $5M</option>
+            <option>$5M – $10M</option>
+            <option>$10M – $25M</option>
+            <option>$25M – $50M</option>
+            <option>$50M+</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions" style="justify-content: flex-end;">
+        <button class="btn btn-primary" onclick="saveCompanyAndContinue()">Save & Continue</button>
+      </div>
+    </div>
+
+    <details class="glossary">
+      <summary>Glossary of terms used in this assessment</summary>
+      <dl>
+        <dt>ICP</dt><dd>Ideal Customer Profile — the type of customer that gets the most value from your product</dd>
+        <dt>JTBD</dt><dd>Jobs-to-be-done — the underlying problem a customer is hiring your product to solve</dd>
+        <dt>TAM / SAM / SOM</dt><dd>Total / Serviceable Available / Serviceable Obtainable Market</dd>
+        <dt>GTM</dt><dd>Go-to-Market — how a company sells, markets, and delivers its product</dd>
+        <dt>ACV</dt><dd>Annual Contract Value — the average annualized revenue per customer contract</dd>
+        <dt>CAC</dt><dd>Customer Acquisition Cost</dd>
+        <dt>LTV</dt><dd>Lifetime Value — total revenue expected from a customer over the relationship</dd>
+        <dt>NRR</dt><dd>Net Revenue Retention — revenue retained from existing customers, including expansion minus churn and downgrades</dd>
+        <dt>NPS</dt><dd>Net Promoter Score — a customer satisfaction/loyalty metric</dd>
+        <dt>PLG</dt><dd>Product-Led Growth — using the product itself as the primary driver of acquisition and expansion</dd>
+        <dt>PQL</dt><dd>Product-Qualified Lead — a user whose product behavior indicates they're ready to buy</dd>
+        <dt>ROI</dt><dd>Return on Investment</dd>
+        <dt>SEO</dt><dd>Search Engine Optimization</dd>
+        <dt>MEDDIC</dt><dd>A B2B sales qualification framework (Metrics, Economic buyer, Decision criteria, Decision process, Identify pain, Champion)</dd>
+      </dl>
+    </details>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: RESPONDENT MANAGEMENT                                -->
+  <!-- ============================================================ -->
+  <div id="screen-respondents" class="screen">
+    <div class="card">
+      <h2>Respondents</h2>
+      <p class="sub">Add yourself, then optionally invite teammates to complete it independently. Comparing answers across roles (founder, sales, marketing, customer success) often reveals the most important strategic conversations.</p>
+
+      <div id="respondents-list-container">
+        <div class="empty-state">No respondents yet. Add the first one below.</div>
+      </div>
+
+      <div style="border-top: 1px solid var(--c-border); margin-top: 16px; padding-top: 16px;">
+        <h3 style="margin-top:0; font-size: 15px;">Add a respondent</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="f-resp-name">Name</label>
+            <input id="f-resp-name" type="text" placeholder="e.g., Jane Doe">
+          </div>
+          <div class="form-field">
+            <label for="f-resp-role">Role</label>
+            <input id="f-resp-role" type="text" placeholder="e.g., Chief Marketing Officer">
+          </div>
+        </div>
+        <div class="actions" style="justify-content: flex-end; margin-top: 12px; margin-bottom: 0;">
+          <button class="btn btn-primary" onclick="addRespondent()">Add & Start Assessment</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Data Management</h2>
+      <p class="sub">All data is stored in your browser only. To share with someone using a different computer, export and send the file.</p>
+      <div class="actions" style="margin: 8px 0;">
+        <button class="btn btn-secondary" onclick="exportAllData()">Export All Data (JSON)</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">Import Data (JSON)</button>
+        <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: ASSESSMENT                                            -->
+  <!-- ============================================================ -->
+  <div id="screen-assessment" class="screen">
+    <div class="card" style="padding: 16px 24px;">
+      <div style="display:flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div>
+          <strong id="assessment-respondent-name">—</strong>
+          <span style="color: var(--c-muted); font-size: 13px;" id="assessment-respondent-role"></span>
+        </div>
+        <button class="btn btn-secondary" style="padding: 6px 14px; font-size: 13px;" onclick="showScreen('respondents')">← Switch respondent</button>
+      </div>
+    </div>
+
+    <div class="helper-banner">
+      <strong>How to score honestly:</strong> Use the descriptors at 1, 3, and 5 as anchors. The optional "evidence" field below each question is meant for a specific artifact, data point, or example — not just rationale. ("We have a documented ICP from our Q3 customer interviews" is more useful than "We have a clear ICP.")
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-text"><span id="progress-text">0 of 18 answered</span></div>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="submitAssessment()">Submit & Generate Report</button>
+      <button class="btn btn-secondary" onclick="saveProgress()">Save Progress</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: INDIVIDUAL REPORT                                    -->
+  <!-- ============================================================ -->
+  <div id="screen-report" class="screen">
+    <div id="report-content"></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCREEN: COMPARISON                                            -->
+  <!-- ============================================================ -->
+  <div id="screen-comparison" class="screen">
+    <div id="comparison-content"></div>
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+// QUESTION DEFINITIONS
+// ============================================================
+const QUESTIONS = [
+  // -------- DRIVER 1: PRODUCT MARKETING RESEARCH (6) --------
+  { id: 1, driver: 1, pillar: "Audience & Ideal Customer Profile",
+    text: "How clearly defined is your Ideal Customer Profile (ICP) — the specific type of buyer who gets the most value from your product?",
+    a1: "No documented ICP; we sell to anyone who shows interest.",
+    a3: "We have a written ICP, but it's broad and not validated against actual customer data.",
+    a5: "Detailed, validated ICP with firmographics, technographics, and named buyer/influencer personas, refreshed regularly." },
+
+  { id: 2, driver: 1, pillar: "Audience & Ideal Customer Profile",
+    text: "How deeply do you understand the pain points, jobs-to-be-done (the underlying problem they're hiring you to solve), and triggering events that drive your ICP to look for a solution?",
+    a1: "Mostly assumptions and anecdotes from a few customer conversations.",
+    a3: "Some customer interviews have been done, but insights aren't systematically captured or shared across teams.",
+    a5: "Continuously refreshed insights from structured customer interviews, win/loss reviews, and product usage data." },
+
+  { id: 3, driver: 1, pillar: "Ecosystem & Market",
+    text: "How well have you sized and segmented your market — Total Addressable Market (TAM), Serviceable Available Market (SAM), and Serviceable Obtainable Market (SOM) — and defined where you fit in the broader category or ecosystem?",
+    a1: "No formal market sizing or category definition.",
+    a3: "Rough sizing exists (often top-down from analyst reports), and the category is defined informally.",
+    a5: "Quantified TAM/SAM with bottoms-up validation, plus a clear category stance and ecosystem map." },
+
+  { id: 4, driver: 1, pillar: "Ecosystem & Market",
+    text: "How thoroughly do you track competitors, alternatives (including \"do nothing\" or in-house builds), and adjacent players?",
+    a1: "Minimal competitive awareness; we learn about competitors from lost deals.",
+    a3: "Sales has a basic feature comparison, but there's no systematic intelligence program.",
+    a5: "Living competitive intelligence with battlecards, win/loss insights, and quarterly updates shared org-wide." },
+
+  { id: 5, driver: 1, pillar: "Product Positioning",
+    text: "How clear and differentiated is your positioning relative to alternatives?",
+    a1: "Generic, \"me-too\" messaging that could describe several competitors.",
+    a3: "We have positioning, but it's not consistently used across teams or tested with real buyers.",
+    a5: "Sharp, distinctive positioning that has been tested with buyers and is consistently used across marketing, sales, and product." },
+
+  { id: 6, driver: 1, pillar: "Product Positioning",
+    text: "How effectively does your messaging translate product capabilities into measurable business outcomes for buyers?",
+    a1: "Feature-heavy and jargon-driven; benefits are abstract.",
+    a3: "Mix of feature talk and benefit claims, but Return on Investment (ROI) is implied rather than quantified.",
+    a5: "Outcome-led narrative tied to quantified ROI and value, supported by customer proof points." },
+
+  // -------- DRIVER 2: BUSINESS MODEL & GO-TO-MARKET MOTION (6) --------
+  { id: 7, driver: 2, pillar: "Go-to-Market Motion",
+    text: "How intentional and well-aligned is your Go-to-Market (GTM) motion — meaning self-serve, product-led, sales-led, or a deliberate hybrid — across product experience, pricing, onboarding, and team structure?",
+    a1: "Ad hoc; the motion changes deal-by-deal and product, pricing, and team structure aren't aligned.",
+    a3: "The motion is generally understood, but product, pricing, or onboarding aren't fully aligned to it.",
+    a5: "Documented motion with product, pricing, onboarding, and team structure all aligned and optimized for it." },
+
+  { id: 8, driver: 2, pillar: "Pricing & Packaging",
+    text: "How rigorously have you tested pricing with target buyers, and how clear is your packaging (tiers, features, add-ons) at helping buyers self-select?",
+    a1: "Pricing set by gut feel or competitor mirroring; packaging is confusing or unstructured.",
+    a3: "Pricing has some basis (competitive benchmarks, internal logic) but isn't validated with buyers; packaging is workable but not optimized.",
+    a5: "Pricing validated through willingness-to-pay research and experiments; clear, value-aligned tiers that drive natural self-selection and expansion." },
+
+  { id: 9, driver: 2, pillar: "Sales Process & Deal Velocity",
+    text: "How disciplined is your sales process, and how predictable are sales cycle length, conversion rates, and Annual Contract Value (ACV) by segment?",
+    a1: "No documented sales process; sales cycle, conversion rates, and ACV are unpredictable.",
+    a3: "Sales stages exist and basic metrics are tracked, but qualification and forecasting are inconsistent across reps.",
+    a5: "Documented sales playbook with a qualification framework (such as MEDDIC), reliable forecasting, and clear benchmarks by segment." },
+
+  { id: 10, driver: 2, pillar: "Retention",
+    text: "How well do you understand and manage customer retention and churn?",
+    a1: "We don't track churn systematically and aren't sure why customers leave.",
+    a3: "We track churn rates, but root causes are guessed rather than diagnosed; no formal retention or customer success program.",
+    a5: "Cohort-based retention and churn analysis, with a documented customer success program tied to leading indicators (usage, Net Promoter Score, health scores)." },
+
+  { id: 11, driver: 2, pillar: "Expansion & Net Revenue Retention",
+    text: "How deliberate is your expansion motion, and do you measure Net Revenue Retention (NRR) — the percentage of revenue retained from existing customers including upsells, minus churn and downgrades?",
+    a1: "No deliberate expansion motion; growth comes from new logos only and we don't measure NRR.",
+    a3: "Some upsell happens organically but isn't systematic; NRR may be tracked but isn't actively managed.",
+    a5: "Deliberate land-and-expand motion with measured NRR, defined expansion triggers, and accountable owners." },
+
+  { id: 12, driver: 2, pillar: "Cross-Functional GTM Alignment",
+    text: "How aligned are marketing, sales, product, and customer success around a shared GTM strategy, ICP, and revenue goals?",
+    a1: "Teams operate in silos with conflicting priorities and definitions.",
+    a3: "Teams collaborate informally but don't share definitions, dashboards, or revenue accountability.",
+    a5: "Fully aligned with shared ICP definition, dashboards, operating rituals, and joint accountability for revenue." },
+
+  // -------- DRIVER 3: MARKETING ADVANTAGES (6) --------
+  { id: 13, driver: 3, pillar: "Product Driven",
+    text: "To what extent does the product itself drive growth — through virality, network effects, freemium, in-product expansion, or product-usage signals feeding marketing and sales?",
+    a1: "The product has no built-in growth mechanisms and we don't use product data in marketing or sales.",
+    a3: "Some product-led elements exist (e.g., a free trial), but they aren't optimized or feeding Go-to-Market systematically.",
+    a5: "Strong, measurable Product-Led Growth (PLG) loops with product signals fully integrated into lifecycle marketing, Product-Qualified Lead (PQL) scoring, and sales prioritization." },
+
+  { id: 14, driver: 3, pillar: "Ecosystem Driven",
+    text: "How developed is your partner, integration, or channel ecosystem as a source of leads, influence, and stickiness?",
+    a1: "No meaningful partners, integrations, or channels.",
+    a3: "A handful of partners or integrations exist but contribute little measurable pipeline.",
+    a5: "Active ecosystem with documented contribution to pipeline, retention, and product value." },
+
+  { id: 15, driver: 3, pillar: "Ecosystem Driven",
+    text: "How actively do you participate in the industry conversations, communities, and platforms your buyers care about?",
+    a1: "No presence in relevant industry conversations or communities.",
+    a3: "Some founder/team participation in events or communities, but inconsistent and unmeasured.",
+    a5: "Recognized voice in the category with consistent engagement, measurable influence, and audience trust." },
+
+  { id: 16, driver: 3, pillar: "Marketing Driven — Brand",
+    text: "How strong is brand awareness and recognition within your ICP?",
+    a1: "Low to no awareness; buyers don't recognize us when we reach out.",
+    a3: "Some recognition in pockets of the ICP, often dependent on specific channels or founder networks.",
+    a5: "Strong recognition across the ICP with measurable share-of-voice and meaningful inbound demand." },
+
+  { id: 17, driver: 3, pillar: "Marketing Driven — Content",
+    text: "How effective is your content engine at attracting, educating, and converting your ICP?",
+    a1: "Sporadic, generic content with no clear strategy.",
+    a3: "Consistent publishing cadence, but limited measurement of impact on pipeline or pipeline conversion.",
+    a5: "Consistent, high-quality content with measurable pipeline contribution and Search Engine Optimization (SEO) authority in your space." },
+
+  { id: 18, driver: 3, pillar: "Marketing Driven — Operations",
+    text: "How well-instrumented are your marketing operations, analytics, and attribution?",
+    a1: "Limited tracking; we can't tie marketing spend to outcomes.",
+    a3: "Basic tracking and reporting exist, but attribution is incomplete or contested between teams.",
+    a5: "Robust attribution with clear ROI by channel, campaign, and segment, trusted and used by leadership." },
+];
+
+const DRIVERS = {
+  1: { name: "Product Marketing Research", short: "Product Mktg Research",
+       subtitle: "Audience & ICP · Ecosystem & Market · Product Positioning",
+       color: "var(--c-driver1)", text: "#8a6500" },
+  2: { name: "Business Model & Go-to-Market Motion", short: "Biz Model & GTM Motion",
+       subtitle: "GTM Motion · Pricing · Sales · Retention · Expansion · Alignment",
+       color: "var(--c-driver2)", text: "#2c4d99" },
+  3: { name: "Marketing Advantages", short: "Marketing Advantages",
+       subtitle: "Product Driven · Ecosystem Driven · Marketing Driven",
+       color: "var(--c-driver3)", text: "#8a3270" },
+};
+
+// ============================================================
+// STATE & PERSISTENCE
+// ============================================================
+const STORAGE_KEY = "b2b_gtm_assessment_v2";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { company: null, respondents: [], currentRespondentId: null };
+    return JSON.parse(raw);
+  } catch (e) {
+    return { company: null, respondents: [], currentRespondentId: null };
+  }
+}
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+let state = loadState();
+
+// ============================================================
+// SCREEN ROUTING
+// ============================================================
+function showScreen(name) {
+  const screens = ["company", "respondents", "assessment", "report", "comparison"];
+  screens.forEach(s => {
+    document.getElementById("screen-" + s).classList.toggle("active", s === name);
+    const tab = document.getElementById("tab-" + s);
+    if (tab) tab.classList.toggle("active", s === name);
+  });
+  if (name === "respondents") renderRespondentsList();
+  if (name === "assessment") renderAssessment();
+  if (name === "report") renderReport();
+  if (name === "comparison") renderComparison();
+  window.scrollTo(0, 0);
+}
+
+// ============================================================
+// COMPANY SETUP
+// ============================================================
+function loadCompanyForm() {
+  if (!state.company) return;
+  document.getElementById("f-company").value = state.company.name || "";
+  document.getElementById("f-industry").value = state.company.industry || "";
+  document.getElementById("f-stage").value = state.company.stage || "";
+  document.getElementById("f-arr").value = state.company.arr || "";
+}
+
+function saveCompanyAndContinue() {
+  const company = {
+    name: document.getElementById("f-company").value.trim(),
+    industry: document.getElementById("f-industry").value.trim(),
+    stage: document.getElementById("f-stage").value,
+    arr: document.getElementById("f-arr").value,
+  };
+  if (!company.name) { alert("Please enter a company name."); return; }
+  state.company = company;
+  saveState();
+  document.getElementById("tab-respondents").classList.remove("disabled");
+  showScreen("respondents");
+}
+
+// ============================================================
+// RESPONDENT MANAGEMENT
+// ============================================================
+function renderRespondentsList() {
+  const container = document.getElementById("respondents-list-container");
+  if (!state.respondents || state.respondents.length === 0) {
+    container.innerHTML = `<div class="empty-state">No respondents yet. Add the first one below.</div>`;
+    return;
+  }
+  let html = '<div class="respondent-list">';
+  state.respondents.forEach(r => {
+    const answered = Object.values(r.responses || {}).filter(v => v && v.score).length;
+    const status = answered === 0 ? "Not started" : answered < QUESTIONS.length ? `In progress (${answered}/${QUESTIONS.length})` : "Complete";
+    html += `
+      <div class="respondent-item">
+        <div style="flex:1;">
+          <div class="respondent-name">${escapeHtml(r.name)}</div>
+          <div class="respondent-meta">${escapeHtml(r.role || "—")} · ${status}</div>
+        </div>
+        <div class="respondent-actions">
+          <button onclick="resumeRespondent('${r.id}')">${answered === 0 ? "Start" : answered < QUESTIONS.length ? "Resume" : "Edit"}</button>
+          ${answered === QUESTIONS.length ? `<button onclick="viewRespondentReport('${r.id}')">View Report</button>` : ''}
+          <button onclick="deleteRespondent('${r.id}')">Delete</button>
+        </div>
+      </div>`;
+  });
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function addRespondent() {
+  const name = document.getElementById("f-resp-name").value.trim();
+  const role = document.getElementById("f-resp-role").value.trim();
+  if (!name) { alert("Please enter a name."); return; }
+  if (!state.company) { alert("Please complete company setup first."); showScreen("company"); return; }
+  const id = "r_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+  const resp = { id, name, role, createdAt: new Date().toISOString(), responses: {} };
+  state.respondents.push(resp);
+  state.currentRespondentId = id;
+  saveState();
+  document.getElementById("f-resp-name").value = "";
+  document.getElementById("f-resp-role").value = "";
+  showScreen("assessment");
+}
+
+function resumeRespondent(id) {
+  state.currentRespondentId = id;
+  saveState();
+  showScreen("assessment");
+}
+
+function viewRespondentReport(id) {
+  state.currentRespondentId = id;
+  saveState();
+  showScreen("report");
+}
+
+function deleteRespondent(id) {
+  const r = state.respondents.find(x => x.id === id);
+  if (!r) return;
+  if (!confirm(`Delete responses for ${r.name}? This cannot be undone.`)) return;
+  state.respondents = state.respondents.filter(x => x.id !== id);
+  if (state.currentRespondentId === id) state.currentRespondentId = null;
+  saveState();
+  renderRespondentsList();
+}
+
+// ============================================================
+// ASSESSMENT
+// ============================================================
+function getCurrentRespondent() {
+  if (!state.currentRespondentId) return null;
+  return state.respondents.find(r => r.id === state.currentRespondentId) || null;
+}
+
+function renderAssessment() {
+  const r = getCurrentRespondent();
+  if (!r) { showScreen("respondents"); return; }
+  document.getElementById("assessment-respondent-name").textContent = r.name;
+  document.getElementById("assessment-respondent-role").textContent = r.role ? ` · ${r.role}` : "";
+
+  // Show assessment tab
+  document.getElementById("tab-assessment").style.display = "";
+
+  const container = document.getElementById("questions-container");
+  let html = '';
+  let lastDriver = null;
+  let lastPillar = null;
+
+  QUESTIONS.forEach(q => {
+    if (q.driver !== lastDriver) {
+      if (lastDriver !== null) html += '</div>';
+      const d = DRIVERS[q.driver];
+      html += `<div class="driver driver-${q.driver}">
+        <div class="driver-header">
+          <div class="driver-badge">${q.driver}</div>
+          <h2>${d.name}</h2>
+        </div>
+        <div class="driver-subtitle">${d.subtitle}</div>`;
+      lastDriver = q.driver;
+      lastPillar = null;
+    }
+    if (q.pillar !== lastPillar) {
+      html += `<div class="pillar-label">${q.pillar}</div>`;
+      lastPillar = q.pillar;
+    }
+    const existing = (r.responses && r.responses[q.id]) || {};
+    html += `
+      <div class="question" data-q="${q.id}">
+        <div class="q-text"><span class="q-num">${q.id}.</span>${q.text}</div>
+        <div class="anchors">
+          <div class="anchor"><span class="anchor-tag">1 — Just starting</span>${q.a1}</div>
+          <div class="anchor"><span class="anchor-tag">3 — Developing</span>${q.a3}</div>
+          <div class="anchor"><span class="anchor-tag">5 — Mature</span>${q.a5}</div>
+        </div>
+        <div class="scale" data-q="${q.id}">
+          ${[1,2,3,4,5].map(n => `
+            <label data-val="${n}" class="${existing.score === n ? 'selected' : ''}">
+              <input type="radio" name="q${q.id}" value="${n}" ${existing.score === n ? 'checked' : ''} onchange="onAnswer(${q.id}, ${n})">
+              <span>${n}</span>
+            </label>
+          `).join('')}
+        </div>
+        <details class="evidence" ${existing.evidence ? 'open' : ''}>
+          <summary>Evidence or example (optional)</summary>
+          <div class="evidence-hint">A specific artifact, data point, or example helps make scores more accurate and useful for comparison — e.g., "We have a documented ICP from our Q3 customer interviews," not just "We have a clear ICP."</div>
+          <textarea id="evidence-${q.id}" placeholder="Reference a specific document, metric, or example..." oninput="onEvidence(${q.id})">${escapeHtml(existing.evidence || "")}</textarea>
+        </details>
+      </div>
+    `;
+  });
+  if (lastDriver !== null) html += '</div>';
+  container.innerHTML = html;
+  updateProgress();
+}
+
+function onAnswer(qId, val) {
+  const r = getCurrentRespondent();
+  if (!r) return;
+  if (!r.responses) r.responses = {};
+  if (!r.responses[qId]) r.responses[qId] = {};
+  r.responses[qId].score = val;
+  saveState();
+  const scale = document.querySelector(`.scale[data-q="${qId}"]`);
+  scale.querySelectorAll('label').forEach(l => l.classList.remove('selected'));
+  scale.querySelector(`label[data-val="${val}"]`).classList.add('selected');
+  updateProgress();
+}
+
+function onEvidence(qId) {
+  const r = getCurrentRespondent();
+  if (!r) return;
+  if (!r.responses) r.responses = {};
+  if (!r.responses[qId]) r.responses[qId] = {};
+  r.responses[qId].evidence = document.getElementById(`evidence-${qId}`).value;
+  saveState();
+}
+
+function updateProgress() {
+  const r = getCurrentRespondent();
+  if (!r) return;
+  const count = Object.values(r.responses || {}).filter(v => v && v.score).length;
+  const pct = (count / QUESTIONS.length) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${count} of ${QUESTIONS.length} answered`;
+}
+
+function saveProgress() {
+  saveState();
+  alert("Progress saved. You can come back to this any time on this device.");
+}
+
+function submitAssessment() {
+  const r = getCurrentRespondent();
+  if (!r) return;
+  const count = Object.values(r.responses || {}).filter(v => v && v.score).length;
+  if (count < QUESTIONS.length) {
+    if (!confirm(`You've answered ${count} of ${QUESTIONS.length} questions. Generate report anyway? Unanswered questions will be excluded.`)) return;
+  }
+  r.submittedAt = new Date().toISOString();
+  saveState();
+  document.getElementById("tab-report").style.display = "";
+  showScreen("report");
+}
+
+// ============================================================
+// SCORING HELPERS
+// ============================================================
+function computeScores(respondent) {
+  const responses = respondent.responses || {};
+  const scored = QUESTIONS.filter(q => responses[q.id] && responses[q.id].score);
+  if (scored.length === 0) return null;
+
+  const overall = scored.reduce((s, q) => s + responses[q.id].score, 0) / scored.length;
+
+  const byDriver = {};
+  [1, 2, 3].forEach(d => {
+    const qs = scored.filter(q => q.driver === d);
+    byDriver[d] = qs.length ? qs.reduce((s, q) => s + responses[q.id].score, 0) / qs.length : null;
+  });
+
+  const pillars = {};
+  scored.forEach(q => {
+    const key = `${q.driver}|${q.pillar}`;
+    if (!pillars[key]) pillars[key] = { driver: q.driver, pillar: q.pillar, sum: 0, count: 0 };
+    pillars[key].sum += responses[q.id].score;
+    pillars[key].count += 1;
+  });
+  const pillarList = Object.values(pillars).map(p => ({ ...p, avg: p.sum / p.count }));
+
+  return { overall, byDriver, pillarList, scoredCount: scored.length };
+}
+
+// ============================================================
+// INDIVIDUAL REPORT
+// ============================================================
+function renderReport() {
+  const r = getCurrentRespondent();
+  if (!r) {
+    document.getElementById("report-content").innerHTML = `<div class="card empty-state"><h3>No respondent selected</h3><p>Choose a respondent from the Respondents tab to view their report.</p></div>`;
+    return;
+  }
+  const scores = computeScores(r);
+  if (!scores) {
+    document.getElementById("report-content").innerHTML = `<div class="card empty-state"><h3>No responses yet</h3><p>${escapeHtml(r.name)} hasn't completed the assessment.</p></div>`;
+    return;
+  }
+
+  const responses = r.responses;
+  const ranked = QUESTIONS.filter(q => responses[q.id] && responses[q.id].score)
+    .map(q => ({ ...q, score: responses[q.id].score, evidence: responses[q.id].evidence || "" }));
+  const strengths = [...ranked].sort((a, b) => b.score - a.score || a.id - b.id).slice(0, 3);
+  const needs = [...ranked].sort((a, b) => a.score - b.score || a.id - b.id).slice(0, 3);
+
+  const c = state.company || {};
+  const dateStr = r.submittedAt ? new Date(r.submittedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : new Date().toLocaleDateString();
+
+  let html = `
+    <div class="card">
+      <h2>${escapeHtml(c.name || "Your Company")} — Individual Assessment Report</h2>
+      <p class="sub">${escapeHtml(r.name)}${r.role ? ` · ${escapeHtml(r.role)}` : ''} · ${dateStr}${c.stage ? ` · ${escapeHtml(c.stage)}` : ''}${c.arr ? ` · ${escapeHtml(c.arr)} ARR` : ''}</p>
+      <div class="score-hero">
+        <div><span class="score-big">${scores.overall.toFixed(1)}</span><span class="score-out"> / 5.0</span></div>
+        <div class="score-label">Overall Maturity Score · ${scores.scoredCount} of ${QUESTIONS.length} questions answered</div>
+      </div>
+      <div class="driver-scores">
+        ${[1,2,3].map(d => `
+          <div class="driver-score-card d${d}">
+            <div class="driver-score-num">${scores.byDriver[d] ? scores.byDriver[d].toFixed(1) : '—'}</div>
+            <div class="driver-score-name">${DRIVERS[d].short}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Executive Summary</h2>
+      <p>${narrative(scores.overall, scores.byDriver, strengths, needs, c)}</p>
+    </div>
+
+    <div class="card">
+      <h2>Top Strengths</h2>
+      <ul class="strength-need-list">
+        ${strengths.map(s => `
+          <li class="sn-strength">
+            <div class="sn-score">${s.score}</div>
+            <div><strong>${escapeHtml(s.pillar)}:</strong> ${escapeHtml(s.text)}${s.evidence ? `<br><span style="color:var(--c-muted); font-style: italic; font-size: 12px;">Evidence: "${escapeHtml(s.evidence)}"</span>` : ''}</div>
+          </li>
+        `).join('')}
+      </ul>
+      <h2 style="margin-top: 24px;">Biggest Needs</h2>
+      <ul class="strength-need-list">
+        ${needs.map(s => `
+          <li class="sn-need">
+            <div class="sn-score">${s.score}</div>
+            <div><strong>${escapeHtml(s.pillar)}:</strong> ${escapeHtml(s.text)}${s.evidence ? `<br><span style="color:var(--c-muted); font-style: italic; font-size: 12px;">Evidence: "${escapeHtml(s.evidence)}"</span>` : ''}</div>
+          </li>
+        `).join('')}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Score by Sub-Pillar</h2>
+      ${[1,2,3].map(d => `
+        <h3 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--c-muted); margin: 16px 0 6px 0;">${DRIVERS[d].name}</h3>
+        ${scores.pillarList.filter(p => p.driver === d).map(p => `
+          <div class="pillar-bar">
+            <div class="pillar-bar-name">${escapeHtml(p.pillar)}</div>
+            <div class="pillar-bar-track">
+              <div class="pillar-bar-fill" style="width: ${(p.avg/5)*100}%; background: ${DRIVERS[d].color};"></div>
+            </div>
+            <div class="pillar-bar-score">${p.avg.toFixed(1)} / 5</div>
+          </div>
+        `).join('')}
+      `).join('')}
+    </div>
+
+    <div class="card">
+      <h2>All Responses</h2>
+      ${[1,2,3].map(d => `
+        <h3 style="color: ${DRIVERS[d].text};">${DRIVERS[d].name}</h3>
+        ${ranked.filter(q => q.driver === d).map(q => `
+          <div class="response-block">
+            <div class="response-q">${q.id}. ${escapeHtml(q.text)}</div>
+            <div class="response-meta">${escapeHtml(q.pillar)} · <span class="score-pill">${q.score} / 5</span></div>
+            ${q.evidence ? `<div class="response-evidence">Evidence: ${escapeHtml(q.evidence)}</div>` : ''}
+          </div>
+        `).join('')}
+      `).join('')}
+      ${QUESTIONS.filter(q => !responses[q.id] || !responses[q.id].score).length ? `
+        <h3 style="color: var(--c-muted);">Unanswered</h3>
+        ${QUESTIONS.filter(q => !responses[q.id] || !responses[q.id].score).map(q => `
+          <div class="response-block" style="opacity: 0.6;">
+            <div class="response-q">${q.id}. ${escapeHtml(q.text)}</div>
+            <div class="response-meta">${escapeHtml(q.pillar)} · <em>Not answered</em></div>
+          </div>
+        `).join('')}
+      ` : ''}
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+      <button class="btn btn-secondary" onclick="showScreen('comparison')">Compare with Team</button>
+      <button class="btn btn-secondary" onclick="showScreen('respondents')">Back to Respondents</button>
+    </div>
+  `;
+  document.getElementById("report-content").innerHTML = html;
+}
+
+function narrative(overall, byDriver, strengths, needs, company) {
+  let level;
+  if (overall >= 4.0) level = "operating at a mature, well-aligned level";
+  else if (overall >= 3.0) level = "in a developing stage with solid fundamentals and clear opportunities to sharpen execution";
+  else if (overall >= 2.0) level = "in an emerging stage where foundational work is underway but several core elements need investment";
+  else level = "in an early stage where most foundational Go-to-Market elements still need to be defined and built";
+
+  const sortedDrivers = Object.entries(byDriver).filter(e => e[1] !== null).sort((a,b) => b[1] - a[1]);
+  const strongest = sortedDrivers[0];
+  const weakest = sortedDrivers[sortedDrivers.length - 1];
+
+  let stageNote = "";
+  if (company.stage) {
+    if ((company.stage === "Pre-seed" || company.stage === "Seed") && overall < 3) {
+      stageNote = " For an early-stage company, gaps in foundational areas (ICP, positioning, messaging) are normal and worth prioritizing first.";
+    } else if ((company.stage === "Series B" || company.stage === "Series C" || company.stage === "Series D or later") && overall < 3.5) {
+      stageNote = " At this stage of funding, foundational gaps tend to slow growth disproportionately and warrant focused investment.";
+    }
+  }
+
+  let txt = `${escapeHtml(company.name || "The company")} scored an overall ${overall.toFixed(1)} out of 5.0, indicating it is ${level}.`;
+  txt += ` The strongest driver is <strong>${DRIVERS[strongest[0]].name}</strong> (${strongest[1].toFixed(1)}/5),`;
+  txt += ` while <strong>${DRIVERS[weakest[0]].name}</strong> (${weakest[1].toFixed(1)}/5) presents the largest opportunity for focused investment.`;
+  if (strengths.length && needs.length) {
+    txt += ` The clearest strengths cluster around <em>${escapeHtml(strengths[0].pillar.toLowerCase())}</em>`;
+    if (strengths[1] && strengths[1].pillar !== strengths[0].pillar) txt += ` and <em>${escapeHtml(strengths[1].pillar.toLowerCase())}</em>`;
+    txt += `, while the most pressing gaps appear in <em>${escapeHtml(needs[0].pillar.toLowerCase())}</em>`;
+    if (needs[1] && needs[1].pillar !== needs[0].pillar) txt += ` and <em>${escapeHtml(needs[1].pillar.toLowerCase())}</em>`;
+    txt += `.`;
+  }
+  txt += stageNote;
+  txt += ` Recommended next step: anchor the next 90 days on the lowest-scoring sub-pillars to lift overall maturity, while protecting the practices already scoring 4 or 5.`;
+  return txt;
+}
+
+// ============================================================
+// COMPARISON
+// ============================================================
+function renderComparison() {
+  const completed = (state.respondents || []).filter(r => {
+    const c = Object.values(r.responses || {}).filter(v => v && v.score).length;
+    return c > 0;
+  });
+
+  const c = state.company || {};
+
+  if (completed.length === 0) {
+    document.getElementById("comparison-content").innerHTML = `<div class="card empty-state"><h3>No completed assessments yet</h3><p>Add at least one respondent and complete the assessment to see comparison data.</p></div>`;
+    return;
+  }
+  if (completed.length === 1) {
+    document.getElementById("comparison-content").innerHTML = `
+      <div class="card empty-state">
+        <h3>Only one respondent so far</h3>
+        <p>Comparison becomes valuable with two or more respondents — typically a founder and one other GTM leader (head of sales, head of marketing, customer success). Add another respondent on the Respondents tab.</p>
+        <div class="actions"><button class="btn btn-primary" onclick="showScreen('respondents')">Add another respondent</button></div>
+      </div>`;
+    return;
+  }
+
+  // Compute scores per respondent
+  const respondentScores = completed.map(r => ({ respondent: r, scores: computeScores(r) }));
+
+  // Per-question variance
+  const perQuestion = QUESTIONS.map(q => {
+    const scores = respondentScores
+      .map(rs => rs.respondent.responses[q.id] && rs.respondent.responses[q.id].score)
+      .filter(s => s);
+    if (scores.length < 2) return null;
+    const mean = scores.reduce((a,b) => a+b, 0) / scores.length;
+    const variance = scores.reduce((s, x) => s + (x - mean) ** 2, 0) / scores.length;
+    const stdev = Math.sqrt(variance);
+    const range = Math.max(...scores) - Math.min(...scores);
+    return { question: q, scores, mean, stdev, range };
+  }).filter(x => x);
+
+  const sortedByDisagreement = [...perQuestion].sort((a, b) => b.range - a.range || b.stdev - a.stdev);
+  const biggestDisagreements = sortedByDisagreement.filter(p => p.range >= 2).slice(0, 5);
+  const strongestAgreements = sortedByDisagreement.filter(p => p.range === 0).slice(0, 5);
+
+  // Driver-level comparison
+  const driverCompare = [1, 2, 3].map(d => ({
+    driver: d,
+    scores: respondentScores.map(rs => ({ name: rs.respondent.name, score: rs.scores.byDriver[d] }))
+  }));
+
+  let html = `
+    <div class="card">
+      <h2>${escapeHtml(c.name || "Your Company")} — Team Comparison</h2>
+      <p class="sub">${completed.length} respondents · ${c.stage ? escapeHtml(c.stage) + ' · ' : ''}${c.arr ? escapeHtml(c.arr) + ' ARR' : ''}</p>
+
+      <h3 style="margin-top: 16px;">Each respondent's overall view</h3>
+      <div class="respondent-overview-grid">
+        ${respondentScores.map(rs => `
+          <div class="respondent-overview-card">
+            <h4>${escapeHtml(rs.respondent.name)}</h4>
+            <div class="small">${escapeHtml(rs.respondent.role || "—")}</div>
+            <div class="big-num">${rs.scores.overall.toFixed(1)} <span style="font-size:14px; color:var(--c-muted);">/ 5</span></div>
+            ${[1,2,3].map(d => `<div class="driver-mini"><span style="color:var(--c-muted);">${DRIVERS[d].short}</span><strong>${rs.scores.byDriver[d] ? rs.scores.byDriver[d].toFixed(1) : '—'}</strong></div>`).join('')}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Where the team disagrees most</h2>
+      <p class="sub">Questions with the largest spread between respondents. These are the most important strategic conversations to have — they reveal misaligned mental models of your business.</p>
+      ${biggestDisagreements.length === 0 ? `<div class="empty-state">Strong alignment — no questions have a spread of 2 or more points.</div>` : `
+        ${biggestDisagreements.map(p => `
+          <div class="response-block">
+            <div class="response-q">${p.question.id}. ${escapeHtml(p.question.text)}</div>
+            <div class="response-meta">${escapeHtml(p.question.pillar)} · <span class="variance-badge variance-high">Spread: ${p.range} pts</span></div>
+            <div style="display:flex; gap:8px; flex-wrap: wrap; margin-top: 8px;">
+              ${respondentScores.map(rs => {
+                const sc = rs.respondent.responses[p.question.id] && rs.respondent.responses[p.question.id].score;
+                if (!sc) return '';
+                return `<div style="background: var(--c-bg); padding: 6px 10px; border-radius: 6px; font-size: 12px;"><strong>${escapeHtml(rs.respondent.name)}:</strong> <span class="score-pill" style="background:${scoreColor(sc)};">${sc}</span></div>`;
+              }).join('')}
+            </div>
+          </div>
+        `).join('')}
+      `}
+    </div>
+
+    <div class="card">
+      <h2>Where the team strongly agrees</h2>
+      <p class="sub">Questions where every respondent gave the same score — both shared strengths and shared blind spots.</p>
+      ${strongestAgreements.length === 0 ? `<div class="empty-state">No unanimous answers yet.</div>` : `
+        ${strongestAgreements.map(p => `
+          <div class="response-block">
+            <div class="response-q">${p.question.id}. ${escapeHtml(p.question.text)}</div>
+            <div class="response-meta">${escapeHtml(p.question.pillar)} · <span class="variance-badge variance-low">All scored: ${p.scores[0]}</span></div>
+          </div>
+        `).join('')}
+      `}
+    </div>
+
+    <div class="card">
+      <h2>Driver scores by respondent</h2>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th class="q-cell" style="text-align:left;">Driver</th>
+            ${respondentScores.map(rs => `<th>${escapeHtml(rs.respondent.name.split(' ')[0])}</th>`).join('')}
+            <th>Spread</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${[1,2,3].map(d => {
+            const scores = respondentScores.map(rs => rs.scores.byDriver[d]).filter(s => s);
+            const range = scores.length ? Math.max(...scores) - Math.min(...scores) : 0;
+            return `
+              <tr>
+                <td class="q-cell"><strong>${DRIVERS[d].name}</strong></td>
+                ${respondentScores.map(rs => `<td class="score-cell" style="background:${scoreCellColor(rs.scores.byDriver[d])}">${rs.scores.byDriver[d] ? rs.scores.byDriver[d].toFixed(1) : '—'}</td>`).join('')}
+                <td><span class="variance-badge ${rangeBadgeClass(range)}">${range.toFixed(1)}</span></td>
+              </tr>
+            `;
+          }).join('')}
+          <tr style="border-top: 2px solid var(--c-border);">
+            <td class="q-cell"><strong>Overall</strong></td>
+            ${respondentScores.map(rs => `<td class="score-cell" style="background:${scoreCellColor(rs.scores.overall)}"><strong>${rs.scores.overall.toFixed(1)}</strong></td>`).join('')}
+            <td>${(() => {
+              const overalls = respondentScores.map(rs => rs.scores.overall);
+              const range = Math.max(...overalls) - Math.min(...overalls);
+              return `<span class="variance-badge ${rangeBadgeClass(range)}">${range.toFixed(1)}</span>`;
+            })()}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Question-by-question comparison</h2>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th class="q-cell" style="text-align:left;">Question</th>
+            ${respondentScores.map(rs => `<th>${escapeHtml(rs.respondent.name.split(' ')[0])}</th>`).join('')}
+            <th>Spread</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${QUESTIONS.map(q => {
+            const scores = respondentScores.map(rs => rs.respondent.responses[q.id] && rs.respondent.responses[q.id].score);
+            const validScores = scores.filter(s => s);
+            const range = validScores.length >= 2 ? Math.max(...validScores) - Math.min(...validScores) : 0;
+            return `
+              <tr>
+                <td class="q-cell">
+                  <div class="q-cell-text">${q.id}. ${escapeHtml(q.text.length > 100 ? q.text.slice(0, 100) + '…' : q.text)}</div>
+                  <div class="q-cell-meta">${DRIVERS[q.driver].short} · ${escapeHtml(q.pillar)}</div>
+                </td>
+                ${scores.map(s => `<td class="score-cell" style="background:${scoreCellColor(s)}">${s || '—'}</td>`).join('')}
+                <td>${validScores.length >= 2 ? `<span class="variance-badge ${rangeBadgeClass(range)}">${range}</span>` : '—'}</td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+      <button class="btn btn-secondary" onclick="exportAllData()">Export All Data</button>
+      <button class="btn btn-secondary" onclick="showScreen('respondents')">Back to Respondents</button>
+    </div>
+  `;
+  document.getElementById("comparison-content").innerHTML = html;
+}
+
+function scoreColor(s) {
+  if (!s) return "#999";
+  if (s >= 4) return "var(--c-good)";
+  if (s >= 3) return "#ca8a04";
+  return "var(--c-warn)";
+}
+function scoreCellColor(s) {
+  if (!s) return "transparent";
+  if (s >= 4.5) return "#d1fae5";
+  if (s >= 3.5) return "#ecfdf5";
+  if (s >= 2.5) return "#fef3c7";
+  if (s >= 1.5) return "#fed7aa";
+  return "#fecaca";
+}
+function rangeBadgeClass(range) {
+  if (range <= 0.5) return "variance-low";
+  if (range <= 1.5) return "variance-med";
+  return "variance-high";
+}
+
+// ============================================================
+// IMPORT / EXPORT
+// ============================================================
+function exportAllData() {
+  const filename = ((state.company && state.company.name) || "company").toLowerCase().replace(/\s+/g, "_") + "_gtm_assessment.json";
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (!imported.company || !Array.isArray(imported.respondents)) {
+        alert("Invalid file format.");
+        return;
+      }
+      const choice = state.respondents.length > 0
+        ? confirm("Merge respondents from this file with your current data?\n\nOK = Merge (add new respondents)\nCancel = Replace (overwrite all current data)")
+        : true;
+      if (choice) {
+        // Merge: add respondents with new IDs to avoid collisions
+        const existingIds = new Set(state.respondents.map(r => r.id));
+        imported.respondents.forEach(r => {
+          let id = r.id;
+          while (existingIds.has(id)) id = id + "_imp";
+          existingIds.add(id);
+          state.respondents.push({ ...r, id });
+        });
+        if (!state.company) state.company = imported.company;
+      } else {
+        state = imported;
+      }
+      saveState();
+      loadCompanyForm();
+      alert(`Imported ${imported.respondents.length} respondent(s).`);
+      showScreen("respondents");
+    } catch (err) {
+      alert("Error reading file: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+function clearAllData() {
+  if (!confirm("This will delete the company info and all respondent data from this browser. Are you sure?")) return;
+  if (!confirm("Really sure? This cannot be undone.")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = { company: null, respondents: [], currentRespondentId: null };
+  document.getElementById("f-company").value = "";
+  document.getElementById("f-industry").value = "";
+  document.getElementById("f-stage").value = "";
+  document.getElementById("f-arr").value = "";
+  showScreen("company");
+}
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ============================================================
+// INIT
+// ============================================================
+loadCompanyForm();
+if (state.company && state.respondents.length > 0) {
+  document.getElementById("tab-assessment").style.display = state.currentRespondentId ? "" : "none";
+  document.getElementById("tab-report").style.display = state.currentRespondentId ? "" : "none";
+  showScreen("respondents");
+} else if (state.company) {
+  showScreen("respondents");
+}
+</script>
+</body>
+</html>
